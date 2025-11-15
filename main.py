@@ -45,7 +45,7 @@ def placer_bateaux_aleatoires(n_lignes: int, n_colonnes: int):
 def jouer_partie():
     n_lignes, n_colonnes = 8, 10
 
-    # 玩家看到的网格：只记录射击结果（'.', 'o', 'x'，以及沉没后显示的船符号）
+    # 玩家看到的网格：只记录射击结果（'~', 'x', '💣'，以及沉没后显示的船符号）
     grille_tirs = Grille(n_lignes, n_colonnes)
 
     # 生成 4 条互不重叠的船（不在 grille_tirs 上显示，只存在于列表中）
@@ -82,13 +82,14 @@ def jouer_partie():
             print("Coordonnées hors de la grille.\n")
             continue
 
-        coups += 1
-
         # 判断是否已经在这个格子射过
         deja = grille_tirs.matrice[grille_tirs.index(ligne, colonne)] != grille_tirs.vide
         if deja:
             print("Vous avez déjà tiré sur cette case.\n")
             continue
+
+        # 到这里才算是一次有效射击
+        coups += 1
 
         # 检查是否命中某条船
         bateau_touche = None
@@ -98,8 +99,8 @@ def jouer_partie():
                 break
 
         if bateau_touche is not None:
-            # 命中：在该格子标记 'x'
-            grille_tirs.tirer(ligne, colonne, "x")
+            # 命中：在该格子标记 '💣'
+            grille_tirs.tirer(ligne, colonne, "💣")
             print("Touché !")
 
             # 检查是否击沉
@@ -110,8 +111,8 @@ def jouer_partie():
                     idx = grille_tirs.index(l, c)
                     grille_tirs.matrice[idx] = bateau_touche.marque
         else:
-            # 未命中：记为 'o'
-            grille_tirs.tirer(ligne, colonne, "o")
+            # 未命中：记为 'x'
+            grille_tirs.tirer(ligne, colonne, "x")
             print("À l'eau...\n")
 
 

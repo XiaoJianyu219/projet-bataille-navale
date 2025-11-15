@@ -21,14 +21,13 @@ class Bateau:
         else:
             return [(self.ligne, self.colonne + i) for i in range(self.longueur)]
 
-    def coule(self, grille) -> bool:
-        """Retourne True si toutes les cases du bateau sont marquées 'x' sur la grille."""
+    def coule(self, grille):
         for (l, c) in self.positions:
             idx = grille.index(l, c)
-            ch =grille.matrice[idx]
-            if ch not in ("x",self.marque):   # 只要有一格不是 x，就还没沉，并且同时接受emoji形式
+            if grille.matrice[idx] != "💣" and grille.matrice[idx] != self.marque:
                 return False
         return True
+
     
 class PorteAvion(Bateau):
     def __init__(self, ligne, colonne, vertical=False):

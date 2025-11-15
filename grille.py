@@ -7,21 +7,31 @@ class Grille:
         self.n_colonnes = n_colonnes
 
         # caractère représentant une case vide
-        self.vide = '.'
+        self.vide = '~'
 
         # matrice stockée dans une seule liste de caractères
         self.matrice = [self.vide] * (n_lignes * n_colonnes)
+
+        # 这个列表主要给以前的 exercices / tests 用
+        self.bateaux = []
 
     def index(self, ligne: int, colonne: int) -> int:
         """Convertit (ligne, colonne) -> index dans la liste"""
         return (ligne - 1) * self.n_colonnes + (colonne - 1)
 
-    def tirer(self, ligne: int, colonne: int, touche: str = "x"):
-        """Marque un tir sur la case (ligne, colonne) avec le caractère `touche`."""
+    def tirer(self, ligne, colonne, touche="💣"):
+        """
+        NE S'OCCUPE PLUS DE SAVOIR SI ON TOUCHE UN BATEAU.
+        只负责在还没被打过的格子里写入给定符号（💣 或 x）。
+        """
         idx = self.index(ligne, colonne)
-        self.matrice[idx] = touche
-        return "miss"   # 保持之前测试里期待的返回值
 
+        # 已经开过火的格子不重复操作
+        if self.matrice[idx] != self.vide:
+            return "déjà tiré"
+
+        self.matrice[idx] = touche
+        return "ok"
 
     def __str__(self):
         """Affichage texte de la grille"""
@@ -44,5 +54,8 @@ class Grille:
         for (l, c) in bateau.positions:
             idx = self.index(l, c)
             self.matrice[idx] = bateau.marque
+
+        self.bateaux.append(bateau)
+
 
   
